@@ -56,3 +56,9 @@ comments explain constraints or non-obvious decisions, never what the code does.
 - never commit secrets, `.env` files, or local agent metadata unless explicitly tracked.
 - for large diffs, draft the commit message or PR description from the actual diff so the user can review and edit rather than write it from scratch.
 - if a project requires strict manual git (no agent git commands), override this section with `rules/git-manual.md` or enforce it with a `PreToolUse` hook.
+
+## brain sync
+
+- after a completed experiment/ablation, surprising benchmark result, or non-obvious root-cause/architecture finding (or when asked to "log to brain"), follow the `brain-sync` skill to append a concise entry to `~/Documents/phkit-brain/inbox/`.
+- skip routine edits and trivial bugfixes; never write secrets or client-confidential/NDA material.
+- everything in `phkit-brain` is reference-only — never apply saved palettes, design refs, or candidate ideas to a project unless explicitly asked.

@@ -22,6 +22,8 @@ when writing a plan, state what each step accomplishes, why it exists, what it d
 
 verify changes against acceptance criteria through actual execution (tests, typecheck, lint, build) rather than visual inspection alone.
 
+prefer deterministic enforcement over prose: when fixing a recurring failure mode, check whether a type, lint rule, import boundary, hook, or test can eliminate the class of error before adding a rule to `AGENTS.md`.
+
 when an error or test failure occurs, explain what went wrong and which layer failed (why, what, or how) before fixing it. do not silently patch errors.
 
 propagate errors with typed exceptions or `Result` types. never swallow errors silently.
@@ -30,6 +32,7 @@ propagate errors with typed exceptions or `Result` types. never swallow errors s
 
 comments explain constraints or non-obvious decisions, never what the code does. if the reason is visible from reading the code, omit the comment.
 
+- never write comments to justify a hack, workaround, or skipped fix; fix the root cause instead.
 - no doc comments on private functions in any language.
 - public API: one-line summary maximum unless the return value or contract is non-obvious.
 - no module-level doc comments unless the module's purpose is unclear from its name and contents.
@@ -47,6 +50,7 @@ comments explain constraints or non-obvious decisions, never what the code does.
 - explicit over implicit. no hidden magic.
 - no over-engineering. no abstraction layers with a single implementation.
 - no monolithic files. split by responsibility once a file grows past ~300 lines.
+- delete dead code, deprecated patterns, and superseded workarounds instead of leaving them around; agents copy whatever patterns exist in the codebase.
 - write real tests alongside implementation. no stub tests with `pass`, `...`, or empty assertions.
 
 ## git
